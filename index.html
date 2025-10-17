@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Digital | Teknik Komputer & Jaringan</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter secara default */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Background sangat gelap, ala GitHub Dark */
+            color: #c9d1d9; /* Warna teks utama */
+        }
+        /* Efek latar belakang 'digital grid' untuk Hero Section */
+        .hero-bg {
+            background-image: radial-gradient(#00ffff33 1px, transparent 1px), radial-gradient(#00ffff33 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        /* Efek glow/neon untuk tombol dan elemen utama */
+        .neon-glow {
+            box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff88;
+            transition: all 0.3s ease;
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffffaa;
+            transform: translateY(-2px);
+        }
+        /* Kustomisasi scrollbar untuk tampilan modern (hanya untuk browser yang mendukung) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ffff55;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-700 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="bg-[#161b22] sticky top-0 z-50 shadow-lg shadow-[#00ffff11]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex-shrink-0 text-2xl font-bold text-cyan-400">
+                    SMK<span class="text-white">DIGITAL</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-gray-300 hover:text-cyan-400 transition duration-150 ease-in-out">Beranda</a>
+                    <a href="#profil" class="text-gray-300 hover:text-cyan-400 transition duration-150 ease-in-out">Profil Jurusan</a>
+                    <a href="#kurikulum" class="text-gray-300 hover:text-cyan-400 transition duration-150 ease-in-out">Kurikulum</a>
+                    <a href="#galeri" class="text-gray-300 hover:text-cyan-400 transition duration-150 ease-in-out">Galeri Proyek</a>
+                    <a href="#kontak" class="text-gray-300 hover:text-cyan-400 transition duration-150 ease-in-out">Kontak</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-button" class="md:hidden text-cyan-400 hover:text-white focus:outline-none">
+                    <!-- Icon SVG Menu -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#161b22]">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="#beranda" class="text-gray-300 hover:bg-cyan-800/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium w-full text-center" onclick="toggleMenu()">Beranda</a>
+                <a href="#profil" class="text-gray-300 hover:bg-cyan-800/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium w-full text-center" onclick="toggleMenu()">Profil Jurusan</a>
+                <a href="#kurikulum" class="text-gray-300 hover:bg-cyan-800/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium w-full text-center" onclick="toggleMenu()">Kurikulum</a>
+                <a href="#galeri" class="text-gray-300 hover:bg-cyan-800/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium w-full text-center" onclick="toggleMenu()">Galeri Proyek</a>
+                <a href="#kontak" class="text-gray-300 hover:bg-cyan-800/50 hover:text-white block px-3 py-2 rounded-md text-base font-medium w-full text-center" onclick="toggleMenu()">Kontak</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="beranda" class="hero-bg py-20 md:py-32 text-center border-b border-cyan-800/50">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight text-white">
+                    <span class="text-cyan-400">TKJ:</span> Masa Depan Jaringan dan <span class="text-white">Inovasi Digital</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-8">
+                    Pelajari infrastruktur, keamanan siber, dan rekayasa perangkat lunak untuk menjadi ahli teknologi terdepan.
+                </p>
+                <a href="#" class="inline-block px-8 py-3 bg-cyan-600 text-white font-bold rounded-full text-lg uppercase tracking-wider neon-glow hover:bg-cyan-500">
+                    Daftar Sekarang
+                </a>
+            </div>
+        </section>
+
+        <!-- Profil Jurusan (About TKJ) -->
+        <section id="profil" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-cyan-400 border-b-2 border-cyan-800/50 pb-2 inline-block mx-auto">
+                Teknik Komputer & Jaringan (TKJ)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Jaringan -->
+                <div class="bg-[#161b22] p-6 rounded-xl border border-cyan-700/50 hover:border-cyan-400 transition duration-300 shadow-xl neon-glow">
+                    <div class="text-cyan-400 mb-4">
+                        <!-- Server Icon (Inline SVG) -->
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Infrastruktur Jaringan</h3>
+                    <p class="text-gray-400">
+                        Belajar merancang, membangun, dan mengelola jaringan komputer lokal (LAN) hingga skala luas (WAN) menggunakan perangkat keras dan lunak terkini.
+                    </p>
+                </div>
+
+                <!-- Card 2: Pemrograman -->
+                <div class="bg-[#161b22] p-6 rounded-xl border border-cyan-700/50 hover:border-cyan-400 transition duration-300 shadow-xl neon-glow">
+                    <div class="text-cyan-400 mb-4">
+                        <!-- Code Icon (Inline SVG) -->
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Pengembangan Aplikasi Web</h3>
+                    <p class="text-gray-400">
+                        Menguasai dasar-dasar coding (HTML, CSS, JS) dan framework untuk menciptakan aplikasi web interaktif dan basis data modern.
+                    </p>
+                </div>
+
+                <!-- Card 3: Keamanan -->
+                <div class="bg-[#161b22] p-6 rounded-xl border border-cyan-700/50 hover:border-cyan-400 transition duration-300 shadow-xl neon-glow">
+                    <div class="text-cyan-400 mb-4">
+                        <!-- Shield Icon (Inline SVG) -->
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 4.016 12.001 12.001 0 00-2.391 1.708 12.001 12.001 0 000 12.184 12.001 12.001 0 002.391 1.708 11.955 11.955 0 018.618 4.016 11.955 11.955 0 018.618-4.016 12.001 12.001 0 002.391-1.708 12.001 12.001 0 000-12.184 12.001 12.001 0 00-2.391-1.708z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-white">Keamanan Siber</h3>
+                    <p class="text-gray-400">
+                        Memahami konsep dasar peretasan etis, firewall, dan teknik perlindungan data untuk menciptakan sistem yang aman dan teruji.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kurikulum (Skills/Mata Pelajaran) -->
+        <section id="kurikulum" class="py-16 md:py-24 bg-[#11161d] border-t border-b border-cyan-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-cyan-400">
+                    Materi Inti & Sertifikasi
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Skill 1 -->
+                    <div class="bg-[#161b22] p-5 rounded-lg border border-gray-700 hover:border-cyan-500 transition duration-300">
+                        <span class="text-xl font-bold text-white block mb-1">Cisco Networking</span>
+                        <p class="text-sm text-gray-400">Router & Switch Configuration</p>
+                    </div>
+                    <!-- Skill 2 -->
+                    <div class="bg-[#161b22] p-5 rounded-lg border border-gray-700 hover:border-cyan-500 transition duration-300">
+                        <span class="text-xl font-bold text-white block mb-1">Linux Server (Debian/CentOS)</span>
+                        <p class="text-sm text-gray-400">Web, Database, DNS, DHCP Server</p>
+                    </div>
+                    <!-- Skill 3 -->
+                    <div class="bg-[#161b22] p-5 rounded-lg border border-gray-700 hover:border-cyan-500 transition duration-300">
+                        <span class="text-xl font-bold text-white block mb-1">Cyber Security (Basic)</span>
+                        <p class="text-sm text-gray-400">Penetration Testing & Hardening</p>
+                    </div>
+                    <!-- Skill 4 -->
+                    <div class="bg-[#161b22] p-5 rounded-lg border border-gray-700 hover:border-cyan-500 transition duration-300">
+                        <span class="text-xl font-bold text-white block mb-1">Web Development (Full-Stack)</span>
+                        <p class="text-sm text-gray-400">HTML, JS, PHP/Node.js & Database</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <p class="text-lg text-gray-300">Lulusan kami siap menghadapi tantangan industri 4.0.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri Proyek (Mock Projects) -->
+        <section id="galeri" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-cyan-400 border-b-2 border-cyan-800/50 pb-2 inline-block mx-auto">
+                Galeri Proyek Siswa Unggulan
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Project 1: Jaringan -->
+                <div class="bg-[#161b22] rounded-xl overflow-hidden shadow-xl hover:shadow-cyan-500/50 transition duration-300">
+                    <div class="w-full h-48 bg-gray-800 flex items-center justify-center text-cyan-400 text-6xl font-extrabold p-4">
+                        
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Setup Jaringan Skala Kampus</h3>
+                        <p class="text-gray-400 text-sm">Implementasi routing OSPF dan VLAN untuk 300 user dengan Redundancy.</p>
+                        <a href="#" class="text-cyan-400 text-sm mt-2 inline-block hover:text-white">Lihat Detail &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Keamanan -->
+                <div class="bg-[#161b22] rounded-xl overflow-hidden shadow-xl hover:shadow-cyan-500/50 transition duration-300">
+                    <div class="w-full h-48 bg-gray-800 flex items-center justify-center text-cyan-400 text-6xl font-extrabold p-4">
+                        
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Sistem Deteksi Intrusi (IDS)</h3>
+                        <p class="text-gray-400 text-sm">Proyek mandiri membangun IDS berbasis Snort untuk memonitor lalu lintas anomali.</p>
+                        <a href="#" class="text-cyan-400 text-sm mt-2 inline-block hover:text-white">Lihat Detail &rarr;</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3: Web Dev -->
+                <div class="bg-[#161b22] rounded-xl overflow-hidden shadow-xl hover:shadow-cyan-500/50 transition duration-300">
+                    <div class="w-full h-48 bg-gray-800 flex items-center justify-center text-cyan-400 text-6xl font-extrabold p-4">
+                        
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Aplikasi Manajemen Inventaris</h3>
+                        <p class="text-gray-400 text-sm">Web App berbasis React/Node.js untuk pengelolaan aset sekolah secara real-time.</p>
+                        <a href="#" class="text-cyan-400 text-sm mt-2 inline-block hover:text-white">Lihat Detail &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Kontak / Pendaftaran -->
+        <section id="kontak" class="py-16 md:py-24 bg-[#11161d] border-t border-cyan-800/50">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-cyan-400">
+                    Siap Bergabung?
+                </h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Hubungi kami atau kirim pertanyaan Anda. Mari ciptakan masa depan digital bersama SMK Digital!
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8">
+                    <a href="mailto:info@smkdigital.sch.id" class="px-6 py-3 bg-cyan-600 text-white font-bold rounded-lg text-base neon-glow hover:bg-cyan-500 w-full md:w-auto">
+                        Kirim Email
+                    </a>
+                    <a href="tel:+6212345678" class="px-6 py-3 border border-cyan-600 text-cyan-400 font-bold rounded-lg text-base hover:bg-cyan-600/20 hover:text-white w-full md:w-auto">
+                        Telepon Sekarang
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#161b22] py-8 border-t border-cyan-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+            <p>&copy; 2024 SMK Digital - Jurusan Teknik Komputer dan Jaringan. Desain berbasis Teknologi.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-cyan-400">Kebijakan Privasi</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-cyan-400">Peta Situs</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('menu-button').addEventListener('click', toggleMenu);
+    </script>
+</body>
+</html>
